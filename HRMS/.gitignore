@@ -1,1 +1,5 @@
 private-employee-credentials.txt
+
+node_modules/
+.env
+backend/.env
