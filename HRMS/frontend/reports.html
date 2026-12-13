@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Reports</title>
+    <link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+
+    <div class="reports-container">
+
+        <header class="reports-header">
+            <h1>HRMS Reports</h1>
+            <p>View and manage your organization's reports</p>
+        </header>
+
+        <section class="report-cards">
+
+            <div class="report-card">
+                <h3>Employee Report</h3>
+                <p>Total Employees</p>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>Attendance Report</h3>
+                <p>Present Records</p>
+                <h2 id="presentCount">0</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>Leave Report</h3>
+                <p>Pending Requests</p>
+                <h2 id="pendingLeaves">0</h2>
+            </div>
+
+            <div class="report-card">
+                <h3>Payroll Report</h3>
+                <p>Total Payroll</p>
+                <h2 id="totalPayroll">₹0</h2>
+            </div>
+
+        </section>
+
+        <section class="report-section">
+            <h2>Report Details</h2>
+
+            <div class="report-actions">
+                <button id="employeeReportBtn">Employee Report</button>
+                <button id="attendanceReportBtn">Attendance Report</button>
+                <button id="leaveReportBtn">Leave Report</button>
+                <button id="payrollReportBtn">Payroll Report</button>
+            </div>
+
+            <div id="reportMessage"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead id="reportTableHead">
+                        <tr>
+                            <th>Report Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody">
+                        <tr>
+                            <td>Select a report to view details.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="js/reports.js"></script>
+</body>
+</html>
+
+

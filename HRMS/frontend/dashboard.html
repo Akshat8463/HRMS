@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>HRMS<span>Pro</span></h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="dashboard" class="active"> Dashboard</a>
+        <a href="employee.html">Employees</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="leaves.html">Leave Requests</a>
+        <a href="salary.html">Salary & Payroll</a>
+        <a href="reports.html">Reports</a>
+
+        <a href="#" class="logout" onclick="logout()"> Logout</a>
+
+        <div class="sidebar-footer">
+            <p>HRMS</p>
+            <small>Employee Management System</small>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main" id="dashboard">
+
+
+        <header class="dashboard-topbar">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <h4 id="userInfo">Admin</h4>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card blue">
+                <div class="card-icon">♙</div>
+                <p>Total Employees</p>
+                <h1>100</h1>
+                <small>Employee strength</small>
+            </div>
+
+            <div class="dashboard-card green">
+                <div class="card-icon">✓</div>
+                <p>Present Today</p>
+                <h1>85</h1>
+                <small>85% attendance</small>
+            </div>
+
+            <div class="dashboard-card orange">
+                <div class="card-icon">◷</div>
+                <p>Leave Requests</p>
+                <h1>10</h1>
+                <small>Requests to review</small>
+            </div>
+
+            <div class="dashboard-card purple">
+                <div class="card-icon">₹</div>
+                <p>Monthly Salary</p>
+                <h1>₹5.5L</h1>
+                <small>December payroll</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <!-- Attendance -->
+            <div class="dashboard-section" id="attendance">
+
+                <div class="section-heading">
+                    <h2>Today's Attendance</h2>
+                    <span class="view-all">View All</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Akshat Sihare</td>
+                                <td>IT</td>
+                                <td>09:00 AM</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Jatin Gupta</td>
+                                <td>HR</td>
+                                <td>09:00 AM</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Deepansh Gupta</td>
+                                <td>Finance</td>
+                                <td>09:30 AM</td>
+                                <td><span class="status absent">Absent</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-section" id="leaves">
+
+                <div class="section-heading">
+                    <h2>Recent Leave Requests</h2>
+                    <span class="view-all">View All</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>From Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Vinay Sharma</td>
+                                <td>Casual</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Sneha Gupta</td>
+                                <td>Sick</td>
+                                <td>12 Dec 2026</td>
+                                <td><span class="status approved">Approved</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+    
+            <div class="dashboard-section salary-section" id="salary">
+
+                <div class="section-heading">
+                    <h2>Salary Overview</h2>
+                    <span class="view-all">December 2026</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Employees</th>
+                                <th>Total Salary</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>December 2026</td>
+                                <td>100</td>
+                                <td>₹5,50,000</td>
+                                <td><span class="status approved">Processed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const token = sessionStorage.getItem("token");
+
+    const user = JSON.parse(
+        sessionStorage.getItem("user") || "null"
+    );
+
+    if (!token || !user) {
+
+        window.location.href = "login.html";
+
+    } else {
+
+        document.getElementById("userInfo").textContent =
+            user.name || "Admin";
+
+    }
+
+    function logout() {
+
+        sessionStorage.clear();
+
+        window.location.href = "login.html";
+
+    }
+
+</script>
+
+</body>
+</html>

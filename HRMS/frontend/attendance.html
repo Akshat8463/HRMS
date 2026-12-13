@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+    <link rel="stylesheet" href="css/attendance.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Attendance Management</h1>
+
+    
+        <div class="attendance-summary">
+
+            <div class="summary-card">
+                <h3>Total Employees</h3>
+                <p id="totalEmployees">1</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Present</h3>
+                <p id="presentCount">1</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Absent</h3>
+                <p id="absentCount">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Half Day</h3>
+                <p id="halfDayCount">0</p>
+            </div>
+
+        </div>
+
+        
+        <h2>Employee Attendance Records</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTableBody">
+                    <tr>
+                        <td colspan="7">Loading Attendance...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="js/attendance.js"></script>
+</body>
+</html>

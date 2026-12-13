@@ -1,0 +1,97 @@
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0, 1);
+}
+
+.container h1 {
+    text-align: center;
+    color: #243b64;
+}
+
+#employeeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#employeeForm input,
+#employeeForm select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+#employeeForm button {
+    padding: 12px;
+    background: #243b64;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.table-container {
+    width: 100%;
+    overflow: auto;
+    margin-top: 20px;
+}
+
+#employeeTable{
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 900px;
+}
+
+#employeeTable th, 
+#employeeTable td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+#employeeTable th{
+    background: #243b64;
+    color: black;
+}
+
+#employeeTable tr :nth-child(even) {
+    background: white;
+}
+
+#employeeTable td{
+    color: #333;
+}
+
+.edit-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    /* margin: 3px; */
+}
+
+.delete-btn {
+    display: inline-block !important ;
+    /* visibility: visible !important; */
+    background: red;
+    color: black;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    /* margin: 3px; */
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    opacity: 0.8;
+}

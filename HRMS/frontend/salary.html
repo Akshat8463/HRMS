@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary & Payroll</title>
+    <link rel="stylesheet" href="css/salary.css">
+</head>
+<body>
+
+    <div class="payroll-container">
+        <h1>Salary & Payroll</h1>
+        <p>Manage employee salaries and monthly payroll</p>
+
+        <div class="summary-cards">
+
+            <div class="summary-card">
+                <h3>Total Employees</h3>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Monthly Payroll</h3>
+                <h2 id="monthlyPayroll">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Paid Salary</h3>
+                <h2 id="paidSalary">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Salary</h3>
+                <h2 id="pendingSalary">₹0</h2>
+            </div>
+
+        </div>
+
+        <div class="generate-section">
+            <h2>Generate Monthly Payroll</h2>
+
+            <label for="payrollMonth">Month</label>
+            <select id="payrollMonth">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+
+            <label for="payrollYear">Year</label>
+            <input type="number" id="payrollYear" min="2000" max="2100">
+
+            <button id="generatePayrollBtn">
+                Generate Payroll
+            </button>
+
+            <p id="payrollMessage"></p>
+        </div>
+
+        <div class="payroll-table-section">
+            <h2>Payroll Records</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Month</th>
+                            <th>Basic Salary</th>
+                            <th>Deductions</th>
+                            <th>Net Salary</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="payrollTableBody">
+                        <tr>
+                            <td colspan="8">Loading Payroll Records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/salary.js"></script>
+</body>
+</html>

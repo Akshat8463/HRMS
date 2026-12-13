@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Portal | HRMS</title>
+
+    <link rel="stylesheet" href="css/employee-dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-building-user"></i>
+            </div>
+            <span>HR<span class="brand-highlight">MS</span> Pro</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="employee-dashboard.html" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-profile.html" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="my-attendance.html" class="nav-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="my-leaves.html" class="nav-link">
+                <i class="fa-solid fa-calendar-minus"></i>
+                <span>Leave Management</span>
+            </a>
+
+          <a href="my-salary.html" class="nav-link">
+             <i class="fa-solid fa-wallet"></i>
+             <span>My Salary</span>
+          </a>
+
+        </nav>
+
+        <p class="menu-heading account-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="change-password.html" class="nav-link">
+                <i class="fa-solid fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+
+            <button id="logoutBtn" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Employee Portal</span>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-small">WORKSPACE / OVERVIEW</p>
+                <h2>Employee Dashboard</h2>
+            </div>
+
+            <div class="topbar-profile">
+
+                <div class="notification-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="profile-avatar" id="profileAvatar">E</div>
+
+                <div class="profile-info">
+                    <strong id="topUserName">Employee</strong>
+                    <span>Employee</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+                <span class="welcome-tag">EMPLOYEE PORTAL</span>
+
+                <h1 id="welcomeMessage">Welcome, Employee!</h1>
+
+                <p>
+                    Your workspace, your progress.
+                    Everything you need in one place.
+                </p>
+            </div>
+
+            <div class="welcome-art">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+        </section>
+
+
+        <section class="section-heading">
+
+            <div>
+                <h2>Your Workspace</h2>
+                <p>Quick access to your employee services.</p>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-cards">
+
+            <div class="card profile-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span class="card-label">PERSONAL DETAILS</span>
+                <h3>My Profile</h3>
+                <p>View your personal and job information.</p>
+
+                <button class="card-button"
+                    onclick="window.location.href='my-profile.html'">
+                    View Profile
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="card attendance-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <span class="card-label">WORK RECORDS</span>
+                <h3>My Attendance</h3>
+                <p>Keep track of your attendance records.</p>
+
+                <button class="card-button"
+                    onclick="window.location.href='my-attendance.html'">
+                    View Attendance
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="card leave-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-calendar-minus"></i>
+                </div>
+
+                <span class="card-label">TIME OFF</span>
+                <h3>Apply Leave</h3>
+                <p>Submit and manage your leave requests.</p>
+
+                <button class="card-button"
+                    onclick="window.location.href='my-leaves.html'">
+                    Apply Leave
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="card salary-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <span class="card-label">PAYROLL</span>
+                <h3>My Salary</h3>
+                <p>View your salary and payment details.</p>
+             <button class="card-button"
+                   onclick="window.location.href='my-salary.html'">
+                   View Salary
+                  <i class="fa-solid fa-arrow-right"></i>
+             </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="bottom-grid">
+
+            <div class="info-panel">
+
+                <div class="panel-heading">
+                    <h3>Quick Information</h3>
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <p>
+                    Welcome to your HRMS employee workspace.
+                    Use the dashboard to access your profile,
+                    attendance, leave and salary information.
+                </p>
+
+            </div>
+
+
+            <div class="info-panel security-panel">
+
+                <div class="panel-heading">
+                    <h3>Account Security</h3>
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <p>
+                    Keep your account secure by updating
+                    your password regularly.
+                </p>
+
+                <a href="change-password.html">
+                    Update Password
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            © 2026 HRMS Employee Portal. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/employee-dashboard.js"></script>
+
+</body>
+</html>

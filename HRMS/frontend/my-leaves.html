@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Leave Management | HRMS</title>
+
+    <link rel="stylesheet" href="css/my-leaves.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-building-user"></i>
+            </div>
+            <span>HR<span class="brand-highlight">MS</span> Pro</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="employee-dashboard.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-profile.html" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="my-attendance.html" class="nav-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="my-leaves.html" class="nav-link active">
+                <i class="fa-solid fa-calendar-minus"></i>
+                <span>Leave Management</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-wallet"></i>
+                <span>My Salary</span>
+            </a>
+        </nav>
+
+        <p class="menu-heading account-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="change-password.html" class="nav-link">
+                <i class="fa-solid fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+
+            <button id="logoutBtn" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Employee Portal</span>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-small">EMPLOYEE PORTAL / LEAVE</p>
+                <h2>Leave Management</h2>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar" id="profileAvatar">E</div>
+                <div class="profile-info">
+                    <strong id="topUserName">Employee</strong>
+                    <span>Employee</span>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="page-heading">
+            <div>
+                <h1>My Leave Requests</h1>
+                <p>Apply for leave and track your application status.</p>
+            </div>
+        </section>
+
+
+        <section class="leave-form-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+                <div>
+                    <h2>Apply for Leave</h2>
+                    <p>Fill in the details below to submit your request.</p>
+                </div>
+            </div>
+
+            <form id="leaveForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="leaveType">Leave Type</label>
+                        <select id="leaveType" required>
+                            <option value="">Select Leave Type</option>
+                            <option value="Casual Leave">Casual Leave</option>
+                            <option value="Sick Leave">Sick Leave</option>
+                            <option value="Earned Leave">Earned Leave</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fromDate">From Date</label>
+                        <input type="date" id="fromDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toDate">To Date</label>
+                        <input type="date" id="toDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="reason">Reason for Leave</label>
+                        <textarea
+                            id="reason"
+                            rows="4"
+                            placeholder="Enter your reason for leave..."
+                            required></textarea>
+                    </div>
+
+                </div>
+
+                <p id="formMessage" class="form-message"></p>
+
+                <button type="submit" id="submitLeaveBtn" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Submit Leave Request
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="history-card">
+
+            <div class="history-heading">
+                <div>
+                    <h2>Leave History</h2>
+                    <p>View the status of your submitted requests.</p>
+                </div>
+
+                <button id="refreshLeavesBtn" class="refresh-btn">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Leave Type</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaveTableBody">
+                        <tr>
+                            <td colspan="5">Loading leave history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            © 2026 HRMS Employee Portal. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/my-leaves.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | HRMS Pro</title>
+    <link rel="stylesheet" href="css/my-profile.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="profile-container">
+
+        <header class="profile-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>View your personal and job information.</p>
+            </div>
+
+            <a href="employee-dashboard.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+        </header>
+
+        <section class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">E</div>
+            <div>
+                <h2 id="profileName">Loading...</h2>
+                <p id="profileDesignation">Employee</p>
+                <span class="profile-status">Active Employee</span>
+            </div>
+        </section>
+
+        <section class="details-card">
+            <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Employee ID</label>
+                    <p id="employeeId">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Full Name</label>
+                    <p id="fullName">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p id="email">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <p id="phone">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Department</label>
+                    <p id="department">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Designation</label>
+                    <p id="designation">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Joining Date</label>
+                    <p id="joiningDate">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Salary</label>
+                    <p id="salary">Loading...</p>
+                </div>
+            </div>
+
+            <p id="profileMessage" class="profile-message"></p>
+        </section>
+
+    </div>
+
+    <script src="js/my-profile.js"></script>
+</body>
+</html>

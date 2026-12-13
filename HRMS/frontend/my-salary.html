@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Salary | HRMS</title>
+    <link rel="stylesheet" href="css/my-salary.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <h2>HRMS</h2>
+
+            <nav>
+                <a href="employee-dashboard.html">Dashboard</a>
+                <a href="my-profile.html">My Profile</a>
+                <a href="my-attendance.html">My Attendance</a>
+                <a href="my-leaves.html">Leave Management</a>
+                <a href="my-salary.html" class="active">My Salary</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>My Salary</h1>
+                <div class="user-info">
+                    <span id="topUserName">Employee</span>
+                    <div id="profileAvatar" class="avatar">E</div>
+                </div>
+            </header>
+
+            <section class="salary-section">
+                <h2>Salary History</h2>
+                <p>View your monthly salary and payment status.</p>
+
+                <div id="salaryMessage" class="message"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Year</th>
+                                <th>Basic Salary</th>
+                                <th>Deductions</th>
+                                <th>Net Salary</th>
+                                <th>Payment Status</th>
+                                <th>Payment Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salaryTableBody">
+                            <tr>
+                                <td colspan="7">Loading salary records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="refreshSalaryBtn" class="refresh-btn">
+                    Refresh Salary
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/my-salary.js"></script>
+</body>
+</html>

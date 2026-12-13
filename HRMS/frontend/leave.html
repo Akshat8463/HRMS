@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management</title>
+    <link rel="stylesheet" href="css/leave.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Leave Management</h1>
+
+        <!-- Leave Summary -->
+        <section class="leave-summary">
+            <div class="summary-card">
+                <h3>Total Requests</h3>
+                <p id="totalLeaves">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending</h3>
+                <p id="pendingLeaves">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Approved</h3>
+                <p id="approvedLeaves">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Rejected</h3>
+                <p id="rejectedLeaves">0</p>
+            </div>
+        </section>
+
+        <!-- Leave Requests -->
+        <section class="leave-list">
+            <h2>Employee Leave Requests</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Leave Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaveTableBody"></tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <script src="js/leave.js"></script>
+</body>
+</html>
