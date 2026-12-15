@@ -1,13 +1,23 @@
+
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
+// ================= LOGIN USER =================
 const loginUser = async (req, res) => {
     try {
         const { email, password, role } = req.body;
 
+        if (!email || !password || !role) {
+            return res.status(400).json({
+                success: false,
+                message: "Email, password and role are required"
+            });
+        }
+
         const user = await User.findOne({
-            email: email.toLowerCase(),
+            email: email.trim().toLowerCase(),
             role: role
         });
 
@@ -15,6 +25,14 @@ const loginUser = async (req, res) => {
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password"
+            });
+        }
+
+        // Employee must setup password first
+        if (user.role === "employee" && !user.isPasswordSet) {
+            return res.status(403).json({
+                success: false,
+                message: "Please setup your password using the email link."
             });
         }
 
@@ -52,7 +70,7 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Login Error:", error);
+        console.error("Login Error:", error);
 
         return res.status(500).json({
             success: false,
@@ -62,6 +80,7 @@ const loginUser = async (req, res) => {
 };
 
 
+// ================= CHANGE PASSWORD =================
 const changePassword = async (req, res) => {
     try {
         const { currentPassword, newPassword } = req.body;
@@ -102,6 +121,7 @@ const changePassword = async (req, res) => {
         }
 
         user.password = await bcrypt.hash(newPassword, 10);
+
         await user.save();
 
         return res.status(200).json({
@@ -110,20 +130,20 @@ const changePassword = async (req, res) => {
         });
 
     } catch (error) {
-    console.log("Create HR Error:", error);
+        console.error("Change Password Error:", error);
 
-    return res.status(500).json({
-        success: false,
-        message: "Server error"
-    });
-  }
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
 };
 
+
+// ================= CREATE HR =================
 const createHR = async (req, res) => {
     try {
         const { name, email, password } = req.body;
-        
-        console.log("HR ACCOUNT CREATION STARTED");
 
         if (!name || !email || !password) {
             return res.status(400).json({
@@ -139,8 +159,10 @@ const createHR = async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.trim().toLowerCase();
+
         const existingUser = await User.findOne({
-            email: email.toLowerCase()
+            email: normalizedEmail
         });
 
         if (existingUser) {
@@ -153,10 +175,11 @@ const createHR = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newHR = await User.create({
-            name,
-            email: email.toLowerCase(),
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPassword,
-            role: "hr"
+            role: "hr",
+            isPasswordSet: true
         });
 
         return res.status(201).json({
@@ -170,19 +193,81 @@ const createHR = async (req, res) => {
             }
         });
 
-   } catch (error) {
-    console.error("Create HR Error:", error.message);
-    console.error(error.stack);
+    } catch (error) {
+        console.error("Create HR Error:", error);
 
-    return res.status(500).json({
-        success: false,
-        message: error.message
-    });
-  }
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
 };
 
+
+// ================= EMPLOYEE SET PASSWORD =================
+const setPassword = async (req, res) => {
+    try {
+        const { token, password } = req.body;
+
+        if (!token || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Token and password are required"
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters"
+            });
+        }
+
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        const user = await User.findOne({
+            setupTokenHash: hashedToken,
+            setupTokenExpires: { $gt: new Date() },
+            isPasswordSet: false
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Setup link is invalid or expired"
+            });
+        }
+
+        user.password = await bcrypt.hash(password, 10);
+        user.isPasswordSet = true;
+        user.setupTokenHash = null;
+        user.setupTokenExpires = null;
+
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Password created successfully. You can now login."
+        });
+
+    } catch (error) {
+        console.error("Set Password Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+};
+
+
+// ================= EXPORT FUNCTIONS =================
 module.exports = {
     loginUser,
     changePassword,
-    createHR
+    createHR,
+    setPassword
 };

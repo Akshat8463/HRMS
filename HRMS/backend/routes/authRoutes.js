@@ -5,8 +5,9 @@ const router = express.Router();
 const {
     loginUser,
     changePassword,
-    createHR
-} = require("../controllers/authcontroller");
+    createHR,
+    setPassword
+} = require("../controllers/authController");
 
 const {
     authMiddleware,
@@ -14,6 +15,8 @@ const {
 } = require("../middleware/authmiddleware");
 
 router.post("/login", loginUser);
+
+router.post("/set-password", setPassword);
 
 router.put("/change-password", authMiddleware, changePassword);
 

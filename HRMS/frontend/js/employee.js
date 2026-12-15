@@ -43,7 +43,7 @@ if (employeeForm) {
                 throw new Error(data.message || "Employee could not be added");
             }
 
-            message.textContent = "Employee Added Successfully!";
+           message.textContent = data.message || "Employee Added Successfully!";
 
             employeeForm.reset();
 
