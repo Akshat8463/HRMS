@@ -7,7 +7,7 @@ const {
     changePassword,
     createHR,
     setPassword
-} = require("../controllers/authController");
+} = require("../controllers/authcontroller");
 
 const {
     authMiddleware,
