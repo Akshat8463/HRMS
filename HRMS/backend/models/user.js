@@ -28,17 +28,17 @@ const userSchema = new mongoose.Schema({
 
     isPasswordSet: {
         type: Boolean,
-        default: true
+        default: false
     },
 
     setupTokenHash: {
         type: String,
-        default: null
+        // default: null
     },
 
     setupTokenExpires: {
         type: Date,
-        default: null
+        // default: null
     }
 
 }, {

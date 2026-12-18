@@ -19,14 +19,13 @@ const sendEmail = async ({ to, subject, html }) => {
                 email: process.env.EMAIL_USER
             },
             to: [{ email: to }],
-            subject: subject,
+            subject,
             htmlContent: html
         },
         {
             headers: {
                 "api-key": process.env.BREVO_API_KEY,
-                "Content-Type": "application/json",
-                "Accept": "application/json"
+                "Content-Type": "application/json"
             },
             timeout: 15000
         }
