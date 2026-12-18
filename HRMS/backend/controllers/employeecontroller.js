@@ -3,7 +3,7 @@ const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const Employee = require("../models/Employee");
-const transporter = require("../config/mailer");
+const sendEmail = require("../config/mailer");
 
 // ================= ADD EMPLOYEE =================
 const addEmployee = async (req, res) => {
@@ -36,7 +36,7 @@ const addEmployee = async (req, res) => {
 
         const normalizedEmail = email.trim().toLowerCase();
 
-        
+        // Check existing employee
         const existingEmployee = await Employee.findOne({
             $or: [
                 { employeeId: employeeId.trim() },
@@ -44,7 +44,7 @@ const addEmployee = async (req, res) => {
             ]
         });
 
-        
+        // Check existing user
         const existingUser = await User.findOne({
             email: normalizedEmail
         });
@@ -56,11 +56,11 @@ const addEmployee = async (req, res) => {
             });
         }
 
-
+        // Generate temporary random password
         const temporaryPassword = crypto.randomBytes(32).toString("hex");
         const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
 
-       
+        // Generate setup token
         const setupToken = crypto.randomBytes(32).toString("hex");
 
         const hashedToken = crypto
@@ -68,7 +68,7 @@ const addEmployee = async (req, res) => {
             .update(setupToken)
             .digest("hex");
 
-       
+        // Create employee user account
         createdUser = await User.create({
             name: fullName.trim(),
             email: normalizedEmail,
@@ -79,7 +79,7 @@ const addEmployee = async (req, res) => {
             setupTokenExpires: new Date(Date.now() + 24 * 60 * 60 * 1000)
         });
 
-       
+        // Create employee record
         createdEmployee = await Employee.create({
             userId: createdUser._id,
             employeeId: employeeId.trim(),
@@ -92,7 +92,7 @@ const addEmployee = async (req, res) => {
             salary
         });
 
-   
+        // Generate setup link
         const frontendUrl = (
             process.env.FRONTEND_URL || "http://localhost:5000"
         ).replace(/\/$/, "");
@@ -100,25 +100,10 @@ const addEmployee = async (req, res) => {
         const setupLink =
             `${frontendUrl}/set-password.html?token=${setupToken}`;
 
-     
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
+        // Send email through Brevo API
+        await sendEmail({
             to: normalizedEmail,
             subject: "HRMS - Setup Your Employee Account",
-
-            text: `
-Hello ${fullName},
-
-Your employee account has been created successfully.
-
-Please use the link below to set your password:
-
-${setupLink}
-
-This link will expire in 24 hours.
-
-If you did not expect this email, please contact your HR department.
-            `,
 
             html: `
                 <div style="font-family: Arial, sans-serif; padding: 20px;">
@@ -141,7 +126,8 @@ If you did not expect this email, please contact your HR department.
 
                     <p>This link will expire in 24 hours.</p>
 
-                    <p>If you did not expect this email, please contact your HR department.</p>
+                    <p>If you did not expect this email,
+                    please contact your HR department.</p>
                 </div>
             `
         });
@@ -155,13 +141,17 @@ If you did not expect this email, please contact your HR department.
     } catch (error) {
         console.error("Add Employee Error:", error);
 
-        // Roll back created records if something fails
-        if (createdEmployee) {
-            await Employee.findByIdAndDelete(createdEmployee._id);
-        }
+        // Rollback records if creation or email fails
+        try {
+            if (createdEmployee) {
+                await Employee.findByIdAndDelete(createdEmployee._id);
+            }
 
-        if (createdUser) {
-            await User.findByIdAndDelete(createdUser._id);
+            if (createdUser) {
+                await User.findByIdAndDelete(createdUser._id);
+            }
+        } catch (rollbackError) {
+            console.error("Rollback Error:", rollbackError);
         }
 
         return res.status(500).json({
@@ -172,7 +162,7 @@ If you did not expect this email, please contact your HR department.
 };
 
 
-
+// ================= GET ALL EMPLOYEES =================
 const getEmployee = async (req, res) => {
     try {
         const employees = await Employee.find().sort({
@@ -189,7 +179,7 @@ const getEmployee = async (req, res) => {
 };
 
 
-
+// ================= UPDATE EMPLOYEE =================
 const updateEmployee = async (req, res) => {
     try {
         const employee = await Employee.findByIdAndUpdate(
@@ -220,7 +210,7 @@ const updateEmployee = async (req, res) => {
 };
 
 
-
+// ================= GET MY PROFILE =================
 const getMyProfile = async (req, res) => {
     try {
         const employee = await Employee.findOne({
@@ -249,6 +239,8 @@ const getMyProfile = async (req, res) => {
     }
 };
 
+
+// ================= DELETE EMPLOYEE =================
 const deleteEmployee = async (req, res) => {
     try {
         const employee = await Employee.findByIdAndDelete(
@@ -261,7 +253,6 @@ const deleteEmployee = async (req, res) => {
             });
         }
 
-        
         if (employee.userId) {
             await User.findByIdAndDelete(employee.userId);
         }
