@@ -1,6 +1,8 @@
 
+
 const token = sessionStorage.getItem("token");
 const user = JSON.parse(sessionStorage.getItem("user") || "null");
+
 
 const tableBody = document.getElementById("attendanceTableBody");
 const message = document.getElementById("attendanceMessage");
@@ -8,10 +10,13 @@ const actionMessage = document.getElementById("actionMessage");
 
 const checkInBtn = document.getElementById("checkInBtn");
 const checkOutBtn = document.getElementById("checkOutBtn");
+const deleteTodayBtn = document.getElementById("deleteTodayBtn");
+
 
 if (!token || !user || user.role !== "employee") {
     window.location.href = "login.html";
 }
+
 
 const formatTime = (date) => {
     if (!date) return "-";
@@ -22,15 +27,20 @@ const formatTime = (date) => {
     });
 };
 
+
 const formatDate = (date) => {
+    if (!date) return "-";
+
     return new Date(date).toLocaleDateString("en-IN");
 };
+
 
 const loadMyAttendance = async () => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/attendance/my-attendance",
+            "/api/attendance/my-attendance",
             {
+                method: "GET",
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -78,106 +88,113 @@ const loadMyAttendance = async () => {
             new Date(record.date).toDateString() === today
         );
 
-        if (todayRecord && todayRecord.checkIn) {
-            checkInBtn.disabled = true;
-        } else {
-            checkInBtn.disabled = false;
+        if (checkInBtn) {
+            checkInBtn.disabled = !!(todayRecord && todayRecord.checkIn);
         }
 
-        if (todayRecord && todayRecord.checkIn && !todayRecord.checkOut) {
-            checkOutBtn.disabled = false;
-        } else {
-            checkOutBtn.disabled = true;
+        if (checkOutBtn) {
+            checkOutBtn.disabled = !(
+                todayRecord &&
+                todayRecord.checkIn &&
+                !todayRecord.checkOut
+            );
         }
 
-        if (todayRecord && todayRecord.checkOut) {
+        if (todayRecord && todayRecord.checkOut && actionMessage) {
             actionMessage.textContent = "Today's attendance is completed.";
         }
 
-    } catch (error) {
-        message.textContent = error.message;
+        if (message) {
+            message.textContent = "";
+        }
 
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="4">Could not load attendance records.</td>
-            </tr>
-        `;
+    } catch (error) {
+        console.error("Attendance Error:", error);
+
+        if (message) {
+            message.textContent = error.message;
+        }
+
+        if (tableBody) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="4">Could not load attendance records.</td>
+                </tr>
+            `;
+        }
     }
 };
 
 
-checkInBtn.addEventListener("click", async () => {
-    try {
-        checkInBtn.disabled = true;
-        actionMessage.textContent = "Checking in...";
+if (checkInBtn) {
+    checkInBtn.addEventListener("click", async () => {
+        try {
+            checkInBtn.disabled = true;
+            actionMessage.textContent = "Checking in...";
 
-        const response = await fetch(
-            "http://localhost:5000/api/attendance/checkIn",
-            {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({})
+            const response = await fetch(
+                "/api/attendance/checkIn",
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({})
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Check-in failed");
             }
-        );
 
-        const data = await response.json();
+            actionMessage.textContent = data.message;
+            await loadMyAttendance();
 
-        if (!response.ok) {
-            throw new Error(data.message || "Check-in failed");
+        } catch (error) {
+            actionMessage.textContent = error.message;
+            checkInBtn.disabled = false;
         }
-
-        actionMessage.textContent = data.message;
-        await loadMyAttendance();
-
-    } catch (error) {
-        actionMessage.textContent = error.message;
-        checkInBtn.disabled = false;
-    }
-});
-
-
-
-checkOutBtn.addEventListener("click", async () => {
-    try {
-        checkOutBtn.disabled = true;
-        actionMessage.textContent = "Checking out...";
-
-        const response = await fetch(
-            "http://localhost:5000/api/attendance/checkOut",
-            {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({})
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Check-out failed");
-        }
-
-        actionMessage.textContent = data.message;
-        await loadMyAttendance();
-
-    } catch (error) {
-        actionMessage.textContent = error.message;
-        checkOutBtn.disabled = false;
-    }
-});
-
-
-
-if (token && user?.role === "employee") {
-    loadMyAttendance();
+    });
 }
-const deleteTodayBtn = document.getElementById("deleteTodayBtn");
+
+
+if (checkOutBtn) {
+    checkOutBtn.addEventListener("click", async () => {
+        try {
+            checkOutBtn.disabled = true;
+            actionMessage.textContent = "Checking out...";
+
+            const response = await fetch(
+                "/api/attendance/checkOut",
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({})
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Check-out failed");
+            }
+
+            actionMessage.textContent = data.message;
+            await loadMyAttendance();
+
+        } catch (error) {
+            actionMessage.textContent = error.message;
+            checkOutBtn.disabled = false;
+        }
+    });
+}
+
 
 if (deleteTodayBtn) {
     deleteTodayBtn.addEventListener("click", async () => {
@@ -188,10 +205,8 @@ if (deleteTodayBtn) {
         if (!confirmDelete) return;
 
         try {
-            const token = sessionStorage.getItem("token");
-
             const response = await fetch(
-                "http://localhost:5000/api/attendance/my-attendance/today",
+                "/api/attendance/my-attendance/today",
                 {
                     method: "DELETE",
                     headers: {
@@ -203,16 +218,20 @@ if (deleteTodayBtn) {
             const data = await response.json();
 
             if (!response.ok) {
-                alert(data.message || "Attendance delete nahi hui");
-                return;
+                throw new Error(data.message || "Attendance delete nahi hui");
             }
 
             alert(data.message);
-            loadAttendance();
+            await loadMyAttendance();
 
         } catch (error) {
             console.error("Delete Attendance Error:", error);
-            alert("Server se connect nahi ho pa raha hai");
+            alert(error.message);
         }
     });
+}
+
+
+if (token && user?.role === "employee") {
+    loadMyAttendance();
 }

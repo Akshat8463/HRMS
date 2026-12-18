@@ -1,6 +1,8 @@
 
-const API_URL = "http://localhost:5000/api";
+// ================= API CONFIGURATION =================
+const API_URL = "/api";
 
+// ================= GET LOGIN DETAILS =================
 const token = sessionStorage.getItem("token");
 
 let loggedInUser = {};
@@ -13,10 +15,12 @@ try {
     loggedInUser = {};
 }
 
+// ================= AUTHENTICATION CHECK =================
 if (!token) {
     window.location.href = "login.html";
 }
 
+// ================= GET HTML ELEMENTS =================
 const salaryTableBody =
     document.getElementById("salaryTableBody");
 
@@ -32,8 +36,7 @@ const topUserName =
 const profileAvatar =
     document.getElementById("profileAvatar");
 
-
-
+// ================= EMPLOYEE NAME =================
 const employeeName =
     loggedInUser.fullName ||
     loggedInUser.name ||
@@ -49,8 +52,7 @@ if (profileAvatar) {
         employeeName.charAt(0).toUpperCase();
 }
 
-
-
+// ================= GET MONTH NAME =================
 function getMonthName(monthNumber) {
     const months = [
         "January", "February", "March",
@@ -62,8 +64,7 @@ function getMonthName(monthNumber) {
     return months[Number(monthNumber) - 1] || "-";
 }
 
-
-
+// ================= FORMAT CURRENCY =================
 function formatCurrency(amount) {
     const value = Number(amount);
 
@@ -78,8 +79,7 @@ function formatCurrency(amount) {
     });
 }
 
-
-
+// ================= FORMAT DATE =================
 function formatDate(dateValue) {
     if (!dateValue) return "-";
 
@@ -92,8 +92,7 @@ function formatDate(dateValue) {
     return date.toLocaleDateString("en-IN");
 }
 
-
-
+// ================= ESCAPE HTML =================
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
         const entities = {
@@ -108,16 +107,20 @@ function escapeHTML(value) {
     });
 }
 
-
-
+// ================= LOAD EMPLOYEE SALARY =================
 async function loadMySalary() {
+
+    if (!salaryTableBody) return;
+
     salaryTableBody.innerHTML = `
         <tr>
             <td colspan="7">Loading salary records...</td>
         </tr>
     `;
 
-    salaryMessage.textContent = "";
+    if (salaryMessage) {
+        salaryMessage.textContent = "";
+    }
 
     try {
         const response = await fetch(
@@ -181,12 +184,13 @@ async function loadMySalary() {
             </tr>
         `;
 
-        salaryMessage.textContent = error.message;
+        if (salaryMessage) {
+            salaryMessage.textContent = error.message;
+        }
     }
 }
 
-
-
+// ================= REFRESH SALARY =================
 if (refreshSalaryBtn) {
     refreshSalaryBtn.addEventListener(
         "click",
@@ -194,8 +198,7 @@ if (refreshSalaryBtn) {
     );
 }
 
-
-
+// ================= LOGOUT =================
 const logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
@@ -205,6 +208,7 @@ if (logoutBtn) {
     });
 }
 
-
-
-loadMySalary();
+// ================= RUN FUNCTION =================
+if (token) {
+    loadMySalary();
+}
