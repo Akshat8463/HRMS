@@ -36,7 +36,7 @@ const addEmployee = async (req, res) => {
 
         const normalizedEmail = email.trim().toLowerCase();
 
-        // Check existing employee
+        
         const existingEmployee = await Employee.findOne({
             $or: [
                 { employeeId: employeeId.trim() },
@@ -44,7 +44,7 @@ const addEmployee = async (req, res) => {
             ]
         });
 
-        // Check existing user account
+        
         const existingUser = await User.findOne({
             email: normalizedEmail
         });
@@ -56,11 +56,11 @@ const addEmployee = async (req, res) => {
             });
         }
 
-        // Generate random temporary password
+
         const temporaryPassword = crypto.randomBytes(32).toString("hex");
         const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
 
-        // Generate secure setup token
+       
         const setupToken = crypto.randomBytes(32).toString("hex");
 
         const hashedToken = crypto
@@ -68,7 +68,7 @@ const addEmployee = async (req, res) => {
             .update(setupToken)
             .digest("hex");
 
-        // Create employee User account
+       
         createdUser = await User.create({
             name: fullName.trim(),
             email: normalizedEmail,
@@ -79,7 +79,7 @@ const addEmployee = async (req, res) => {
             setupTokenExpires: new Date(Date.now() + 24 * 60 * 60 * 1000)
         });
 
-        // Create Employee profile
+       
         createdEmployee = await Employee.create({
             userId: createdUser._id,
             employeeId: employeeId.trim(),
@@ -92,7 +92,7 @@ const addEmployee = async (req, res) => {
             salary
         });
 
-        // Generate password setup link
+   
         const frontendUrl = (
             process.env.FRONTEND_URL || "http://localhost:5000"
         ).replace(/\/$/, "");
@@ -100,7 +100,7 @@ const addEmployee = async (req, res) => {
         const setupLink =
             `${frontendUrl}/set-password.html?token=${setupToken}`;
 
-        // Send setup email
+     
         await transporter.sendMail({
             from: process.env.EMAIL_USER,
             to: normalizedEmail,
@@ -172,7 +172,7 @@ If you did not expect this email, please contact your HR department.
 };
 
 
-// ================= GET ALL EMPLOYEES =================
+
 const getEmployee = async (req, res) => {
     try {
         const employees = await Employee.find().sort({
@@ -189,7 +189,7 @@ const getEmployee = async (req, res) => {
 };
 
 
-// ================= UPDATE EMPLOYEE =================
+
 const updateEmployee = async (req, res) => {
     try {
         const employee = await Employee.findByIdAndUpdate(
@@ -220,7 +220,7 @@ const updateEmployee = async (req, res) => {
 };
 
 
-// ================= GET LOGGED-IN EMPLOYEE PROFILE =================
+
 const getMyProfile = async (req, res) => {
     try {
         const employee = await Employee.findOne({
@@ -249,8 +249,6 @@ const getMyProfile = async (req, res) => {
     }
 };
 
-
-// ================= DELETE EMPLOYEE =================
 const deleteEmployee = async (req, res) => {
     try {
         const employee = await Employee.findByIdAndDelete(
@@ -263,7 +261,7 @@ const deleteEmployee = async (req, res) => {
             });
         }
 
-        // Also delete linked login account
+        
         if (employee.userId) {
             await User.findByIdAndDelete(employee.userId);
         }
@@ -281,7 +279,6 @@ const deleteEmployee = async (req, res) => {
 };
 
 
-// ================= EXPORT =================
 module.exports = {
     addEmployee,
     getEmployee,

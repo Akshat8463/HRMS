@@ -56,8 +56,6 @@ if (employeeForm) {
     });
 }
 
-
-
 async function loadEmployees() {
 
     const tableBody = document.getElementById("employeeTableBody");
