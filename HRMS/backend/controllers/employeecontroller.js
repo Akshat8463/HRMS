@@ -140,6 +140,7 @@ const addEmployee = async (req, res) => {
 
     } catch (error) {
         console.error("Add Employee Error:", error);
+        console.error("Error Details:", error.message);
 
         // Rollback records if creation or email fails
         try {

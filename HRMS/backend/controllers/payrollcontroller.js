@@ -2,7 +2,8 @@
 const Payroll = require("../models/Payroll");
 const Employee = require("../models/Employee");
 
-// Admin: Payroll ko Paid mark karna
+
+// Admin / HR: Payroll ko Paid mark karna
 const markPayrollPaid = async (req, res) => {
     try {
         const { id } = req.params;
@@ -47,7 +48,7 @@ const markPayrollPaid = async (req, res) => {
 };
 
 
-// Admin: Sabhi employees ka payroll generate karna
+// Admin / HR: Sabhi employees ka payroll generate karna
 const generatePayroll = async (req, res) => {
     try {
         const { month, year } = req.body;
@@ -121,23 +122,109 @@ const generatePayroll = async (req, res) => {
 };
 
 
-// Admin: Sabhi payroll records dekhna
+// Admin / HR: Sirf valid employee-linked payroll records
 const getPayroll = async (req, res) => {
     try {
         const payroll = await Payroll.find()
-            .populate(
-                "employeeId",
-                "employeeId fullName department designation"
-            )
+            .populate({
+                path: "employeeId",
+                select: "employeeId fullName department designation"
+            })
             .sort({ year: -1, month: -1 });
 
-        return res.status(200).json(payroll);
+        const validPayroll = payroll.filter(
+            record => Boolean(record.employeeId)
+        );
+
+        return res.status(200).json(validPayroll);
 
     } catch (error) {
         console.error("Get Payroll Error:", error);
 
         return res.status(500).json({
             message: "Unable to fetch payroll records"
+        });
+    }
+};
+
+
+// Admin / HR: Month-wise Salary Overview
+const getSalaryOverview = async (req, res) => {
+    try {
+        const payrollRecords = await Payroll.find()
+            .populate({
+                path: "employeeId",
+                select: "employeeId fullName email department"
+            })
+            .sort({ year: -1, month: -1 });
+
+        const validRecords = payrollRecords.filter(
+            record => Boolean(record.employeeId)
+        );
+
+        const monthlyData = {};
+
+        for (const record of validRecords) {
+            const key = `${record.year}-${record.month}`;
+
+            if (!monthlyData[key]) {
+                monthlyData[key] = {
+                    month: record.month,
+                    year: record.year,
+                    employees: 0,
+                    totalSalary: 0,
+                    paid: 0,
+                    pending: 0
+                };
+            }
+
+            monthlyData[key].employees++;
+
+            monthlyData[key].totalSalary +=
+                Number(record.netSalary) || 0;
+
+            if (record.paymentStatus === "Paid") {
+                monthlyData[key].paid++;
+            } else {
+                monthlyData[key].pending++;
+            }
+        }
+
+        const monthNames = [
+            "January", "February", "March",
+            "April", "May", "June",
+            "July", "August", "September",
+            "October", "November", "December"
+        ];
+
+        const overview = Object.values(monthlyData)
+            .sort((a, b) => {
+                return b.year - a.year || b.month - a.month;
+            })
+            .map(item => {
+                let status = "Pending";
+
+                if (item.pending === 0) {
+                    status = "Processed";
+                } else if (item.paid > 0) {
+                    status = "Partially Processed";
+                }
+
+                return {
+                    month: `${monthNames[item.month - 1]} ${item.year}`,
+                    employees: item.employees,
+                    totalSalary: item.totalSalary,
+                    status
+                };
+            });
+
+        return res.status(200).json(overview);
+
+    } catch (error) {
+        console.error("Salary Overview Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to fetch salary overview"
         });
     }
 };
@@ -184,5 +271,6 @@ module.exports = {
     generatePayroll,
     getPayroll,
     markPayrollPaid,
-    getMyPayroll
+    getMyPayroll,
+    getSalaryOverview
 };

@@ -35,11 +35,12 @@ const payrollSchema = new mongoose.Schema(
             required: true,
             min: 0
         },
-        paymentStatus: {
-            type: String,
-            enum: ["pending", "Paid"],
-            default: "pending"
-        },
+       paymentStatus: {
+    type: String,
+    enum: ["Pending", "Paid"],
+    default: "Pending"
+    },
+    
         paymentDate: {
             type: Date,
             default: null

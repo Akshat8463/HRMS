@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -24,12 +25,23 @@ router.post(
     payrollController.generatePayroll
 );
 
+
+// Salary Overview
+router.get(
+    "/overview",
+    authMiddleware,
+    hrOnly,
+    payrollController.getSalaryOverview
+);
+
+
 router.get(
     "/",
     authMiddleware,
     hrOnly,
     payrollController.getPayroll
 );
+
 
 router.patch(
     "/:id/pay",
@@ -38,4 +50,7 @@ router.patch(
     payrollController.markPayrollPaid
 );
 
+
 module.exports = router;
+
+
